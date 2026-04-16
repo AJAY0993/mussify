@@ -15,175 +15,219 @@
     <nav>
         <div class="navigation-bar">
             <div class="logo">
-                <img src="logo.png" alt="">
+                <img src="logo.png" alt="Musify Logo">
             </div>
-            <ul>
-                <li>Home</li>
-                <li>About</li>
-            </ul>
+            
+            <input type="text" class="search-field" placeholder="Search track or artist...">
+            
+            <div class="nav-controls">
+                <button class="chip-filter">Playlists</button>
+                <button class="chip-filter">Liked Songs</button>
+                <button class="chip-selection">NCS Mix</button>
+            </div>
         </div>
     </nav>
+    
     <main>
-
-        <div class="container">
-            <h1>Best of NCS</h1>
-            <ul>
-                <li>
-                    <div class="thumb">
-                        <img src="royalty-img.jpg" alt="">
-                    </div>
-                    <div class="song-name">
-
-                        Royalty (ft. Neoni)
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span>
-                        <button class="btn" id="royaltybtn"><i class="fa-solid fa-play"></i></button>
-                        <!-- <button class="pauseBtn" id="royaltybtn"><i class="fa-solid fa-pause"></i></button> -->
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="on&on.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-                        On & On (feat. Daniel)
-                    </div>
-                    <div class="length controls">
-                        <span class="audio-length"></span> <button class="btn" id="on&onbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="cradels.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-                        Sub Urban - Cradles
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="cradelsbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="fearless.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-
-                        Lost Sky - Fearless
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="fearlessbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="mortals.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-
-                        Warriyo - Mortals
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="mortalsbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="army.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-
-                        Army by Neoni
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="armybtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="oblivion.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-                        Dirty Palm - Oblivion
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="oblivionbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="redemption.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-
-                        Redemption (ft. Riell)
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="redemptionbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="control.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-                        Control (feat. Jex)
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="controlbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-                <li>
-                    <div class="thumb">
-                        <img src="skyHigh.jpeg" alt="">
-                    </div>
-                    <div class="song-name">
-                        Sky High (Elektronomia)
-                    </div>
-                    <div class="length">
-                        <span class="audio-length"></span> <button class="btn" id="skyHighbtn"><i
-                                class="fa-solid fa-play"></i></button>
-                    </div>
-                </li>
-
-            </ul>
-            <audio src="songs/royalty.mp3" id="royalty" preload="metadata"></audio>
-            <audio src="songs/on&on.mp3" id="on&on" preload="metadata"></audio>
-            <audio src="songs/army.mp3" id="army" preload="metadata"></audio>
-            <audio src="songs/control.mp3" id="control" preload="metadata"></audio>
-            <audio src="songs/cradels.mp3" id="cradels" preload="metadata"></audio>
-            <audio src="songs/fearless.mp3" id="fearless" preload="metadata"></audio>
-            <audio src="songs/mortals.mp3" id="mortals" preload="metadata"></audio>
-            <audio src="songs/oblivion.mp3" id="oblivion" preload="metadata"></audio>
-            <audio src="songs/skyHigh.mp3" id="skyHigh" preload="metadata"></audio>
-            <audio src="songs/redemption.mp3" id="redemption" preload="metadata"></audio>
+        <div class="header-section">
+            <h1 class="display-lg">Best of NCS</h1>
         </div>
 
+        <ul class="song-list">
+            <!-- Song 1 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="royalty-img.jpg" alt="Royalty" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Royalty (ft. Neoni)</span>
+                        <span class="label-md">Egzod & Maestro Chives</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="royaltybtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 2 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="on&on.jpeg" alt="On and On" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">On & On (feat. Daniel)</span>
+                        <span class="label-md">Cartoon</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="on&onbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 3 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="cradels.jpeg" alt="Cradles" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Cradles</span>
+                        <span class="label-md">Sub Urban</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="cradelsbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 4 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="fearless.jpeg" alt="Fearless" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Fearless</span>
+                        <span class="label-md">Lost Sky</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="fearlessbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 5 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="mortals.jpeg" alt="Mortals" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Mortals (feat. Laura)</span>
+                        <span class="label-md">Warriyo</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="mortalsbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 6 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="army.jpeg" alt="Army" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Army</span>
+                        <span class="label-md">Neoni</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="armybtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 7 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="oblivion.jpeg" alt="Oblivion" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Oblivion</span>
+                        <span class="label-md">Dirty Palm</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="oblivionbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 8 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="redemption.jpeg" alt="Redemption" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Redemption (ft. Riell)</span>
+                        <span class="label-md">Besomorph</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="redemptionbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 9 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="control.jpeg" alt="Control" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Control (feat. Jex)</span>
+                        <span class="label-md">Unknown Brain</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="controlbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
+            
+            <!-- Song 10 -->
+            <li class="song-item">
+                <div class="song-info-wrapper">
+                    <img src="skyHigh.jpeg" alt="Sky High" class="song-thumb">
+                    <div class="song-details">
+                        <span class="title-md">Sky High</span>
+                        <span class="label-md">Elektronomia</span>
+                    </div>
+                </div>
+                <div class="length-controls">
+                    <span class="label-md audio-length"></span>
+                    <button class="play-btn" id="skyHighbtn"><i class="fa-solid fa-play"></i></button>
+                </div>
+            </li>
 
+        </ul>
+        
+        <!-- Audio Elements -->
+        <audio src="songs/royalty.mp3" id="royalty" preload="metadata"></audio>
+        <audio src="songs/on&on.mp3" id="on&on" preload="metadata"></audio>
+        <audio src="songs/army.mp3" id="army" preload="metadata"></audio>
+        <audio src="songs/control.mp3" id="control" preload="metadata"></audio>
+        <audio src="songs/cradels.mp3" id="cradels" preload="metadata"></audio>
+        <audio src="songs/fearless.mp3" id="fearless" preload="metadata"></audio>
+        <audio src="songs/mortals.mp3" id="mortals" preload="metadata"></audio>
+        <audio src="songs/oblivion.mp3" id="oblivion" preload="metadata"></audio>
+        <audio src="songs/skyHigh.mp3" id="skyHigh" preload="metadata"></audio>
+        <audio src="songs/redemption.mp3" id="redemption" preload="metadata"></audio>
     </main>
+
     <footer>
-        <div class="footer">
-            <img src="music-gif.gif" alt="">
-
-
-            <div class="toolbar">
-                <button id="play-prev"><i class="fa-solid fa-backward"></i></button>
-                <button id="pause-it"><i class="fa-solid fa-play"></i></button>
-                <button id="play-next"><i class="fa-solid fa-forward"></i></button>
+        <div class="now-playing-container">
+            <!-- Dynamic Now Playing Art & Titles -->
+            <div class="now-playing-info">
+                <img id="np-art" src="royalty-img.jpg" alt="Now Playing Art">
+                <div class="now-playing-text">
+                    <span id="np-title" class="title-md">Royalty (ft. Neoni)</span>
+                    <span id="np-artist" class="label-md">Egzod & Maestro Chives</span>
+                </div>
             </div>
-            <progress value="10" max="100" class="progress-bar">
-            </progress>
+            
+            <div class="player-controls">
+                <button id="play-prev"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="play-pause-master" id="pause-it"><i class="fa-solid fa-play"></i></button>
+                <button id="play-next"><i class="fa-solid fa-forward-step"></i></button>
+            </div>
+            
+            <div class="extra-controls">
+                <button style="background:transparent;border:none;color:var(--on-surface-variant);"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+        </div>
+
+        <div class="progress-container">
+            <span class="label-md" id="current-time">0:00</span>
+            <input type="range" class="seek-bar" value="0" max="100" />
+            <span class="label-md" id="total-time">0:00</span>
         </div>
     </footer>
+
     <script src="main.js" defer></script>
 </body>
 

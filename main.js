@@ -1,16 +1,26 @@
 const songs = Array.from(document.querySelectorAll('audio'))
-const playButtons = document.querySelectorAll('main button') 
+const playButtons = document.querySelectorAll('.play-btn') 
 const duration = document.querySelectorAll('.audio-length')
-const toolbarBtns = document.querySelectorAll('.toolbar button')
-const progressBar = document.querySelector('.progress-bar')
+const toolbarBtns = document.querySelectorAll('.player-controls button:not(.extra-controls button)')
+const progressBar = document.querySelector('.seek-bar')
 const pauseItBtn = document.querySelector('#pause-it').firstElementChild
+const currentTimeEl = document.getElementById('current-time')
+const totalTimeEl = document.getElementById('total-time')
 
 let playingSong = songs[0]
 let playingSongIndex = 0
 
+function formatTime(seconds) {
+    if (isNaN(seconds)) return "0:00";
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+// Format duration on load
 duration.forEach((songDuration, i) => {
     songs[i].addEventListener('loadedmetadata', () => {
-        songDuration.innerText = (songs[i].duration / 60).toFixed(2) + ' min'
+        songDuration.innerText = formatTime(songs[i].duration)
     })
 })
 
@@ -33,14 +43,34 @@ function stopSongs() {
 function attachProgress(song) {
     song.ontimeupdate = () => {
         if (song.duration) {
-            progressBar.value = (song.currentTime / song.duration) * 100
+            const percent = (song.currentTime / song.duration) * 100;
+            progressBar.value = percent;
+            
+            progressBar.style.backgroundImage = `linear-gradient(to right, var(--primary) ${percent}%, var(--surface-container-highest) ${percent}%)`;
+            
+            currentTimeEl.innerText = formatTime(song.currentTime);
+            totalTimeEl.innerText = formatTime(song.duration);
         }
     }
 }
 
-function updateUI(song) {
+function updateNowPlayingUI(song) {
     const btn = document.getElementById(song.id + 'btn')
     if (btn) {
+        const li = btn.closest('.song-item')
+        if (li) {
+            const imgSrc = li.querySelector('.song-thumb').src
+            const title = li.querySelector('.title-md').innerText
+            const artist = li.querySelector('.song-details .label-md').innerText
+            
+            document.getElementById('np-art').src = imgSrc
+            document.getElementById('np-title').innerText = title
+            document.getElementById('np-artist').innerText = artist
+            
+            document.querySelectorAll('.song-item').forEach(el => el.classList.remove('active'))
+            li.classList.add('active')
+        }
+        
         const icon = btn.firstElementChild
         icon.classList.remove('fa-play')
         icon.classList.add('fa-pause')
@@ -58,7 +88,7 @@ function playSong(song) {
 
     song.play()
     attachProgress(song)
-    updateUI(song)
+    updateNowPlayingUI(song)
 }
 
 playButtons.forEach(btn => {
@@ -99,18 +129,26 @@ toolbarBtns.forEach(btn => {
                     pauseItBtn.classList.add('fa-play')
 
                     const btn = document.getElementById(playingSong.id + 'btn')
-                    btn.firstElementChild.classList.add('fa-play')
-                    btn.firstElementChild.classList.remove('fa-pause')
+                    if(btn) {
+                        btn.firstElementChild.classList.add('fa-play')
+                        btn.firstElementChild.classList.remove('fa-pause')
+                    }
                 } else {
-                    playingSong.play()
-                    attachProgress(playingSong)
+                    if (playingSong.currentTime === 0) {
+                        playSong(playingSong);
+                    } else {
+                        playingSong.play()
+                        attachProgress(playingSong)
 
-                    pauseItBtn.classList.remove('fa-play')
-                    pauseItBtn.classList.add('fa-pause')
+                        pauseItBtn.classList.remove('fa-play')
+                        pauseItBtn.classList.add('fa-pause')
 
-                    const btn = document.getElementById(playingSong.id + 'btn')
-                    btn.firstElementChild.classList.remove('fa-play')
-                    btn.firstElementChild.classList.add('fa-pause')
+                        const btn = document.getElementById(playingSong.id + 'btn')
+                        if(btn) {
+                            btn.firstElementChild.classList.remove('fa-play')
+                            btn.firstElementChild.classList.add('fa-pause')
+                        }
+                    }
                 }
                 break
 
@@ -127,7 +165,8 @@ toolbarBtns.forEach(btn => {
 
 progressBar.addEventListener('input', () => {
     if (playingSong.duration) {
-        playingSong.currentTime =
-            (progressBar.value / 100) * playingSong.duration
+        const newVal = progressBar.value;
+        playingSong.currentTime = (newVal / 100) * playingSong.duration;
+        progressBar.style.backgroundImage = `linear-gradient(to right, var(--primary) ${newVal}%, var(--surface-container-highest) ${newVal}%)`;
     }
 })
